@@ -20,8 +20,8 @@ public class Playercontroller : MonoBehaviour
         HorizontalInput = Input.GetAxis("Horizontal"); //defines the axis of horizontal as HorizontalInput
         ForwardInput = Input.GetAxis("Vertical"); //defines the axis of vertical as ForwardInput 
 
-        transform.Translate(Vector3.forward * Time.deltaTime * speed * ForwardInput);
-        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed * HorizontalInput);
+        transform.Translate(Vector3.forward * Time.deltaTime * speed * HorizontalInput);
+        transform.Translate(Vector3.right * Time.deltaTime * turnSpeed * -ForwardInput);
         transform.Rotate(Vector3.up, turnSpeed * HorizontalInput * Time.deltaTime);
             // Vector3.up controls the axis allowing for going forwards and backwards.
             // speed allows me to control the rate at which the player can move

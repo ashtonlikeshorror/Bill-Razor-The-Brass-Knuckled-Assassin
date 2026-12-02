@@ -2,11 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Playercontroller : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     public float HorizontalInput;
     public float ForwardInput;
-    public float speed = 5.0f;
+    public float speed = 5.0f; 
     public float turnSpeed;   // the floats store decimal values, allowing for fluid turning and an better transition to higher and lower numbers
     // Start is called before the first frame update
     void Start()

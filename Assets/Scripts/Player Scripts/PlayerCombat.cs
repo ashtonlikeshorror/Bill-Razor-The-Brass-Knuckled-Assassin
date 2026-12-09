@@ -6,10 +6,10 @@ public class PlayerCombat : MonoBehaviour
 {
     //public Animator animator; (for when animation is made)
     //video name MELEE COMBAT IN UNITYBY BRACKEYS
-    public transform attackPoint;
+    public Transform attackPoint;
     public float attackRange = 0.5f;
-    
     public LayerMask enemyLayers;
+
     void Update()
     {
     
@@ -27,7 +27,7 @@ public class PlayerCombat : MonoBehaviour
     animator.SetTrigger("Attack")
     */ 
 
-    Collider[] hitEnemies = Physics.OverLapCircleAll(attackPoint.position, attackRange, enemyLayers); //detect enemies in range of attack
+    Collider[] hitEnemies = Physics.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers); //detect enemies in range of attack
     
     //damage enemies
     foreach(Collider enemy in hitEnemies)
@@ -35,5 +35,9 @@ public class PlayerCombat : MonoBehaviour
         Debug.Log(" Enemy " + enemy.name + " hit");
     }
     
+    void OnDrawGizmosSelected()
+    {
+    Gizmos.DrawWireSphere(attackPoint.position,attackRange);
+    }
     }
 }
